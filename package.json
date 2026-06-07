@@ -1,0 +1,15 @@
+{
+  "name": "insightful-qa-task-zeljko-jovanovic",
+  "version": "1.0.0",
+  "description": "E2E test automation for OrangeHRM Demo Site using Cypress and Page Object Model",
+  "scripts": {
+    "cy:open": "cypress open",
+    "cy:run": "cypress run",
+    "cy:run:login": "cypress run --spec \"cypress/e2e/login.cy.ts\"",
+    "cy:run:users": "cypress run --spec \"cypress/e2e/userManagement.cy.ts\""
+  },
+  "devDependencies": {
+    "cypress": "^13.6.0",
+    "typescript": "^5.3.3"
+  }
+}
