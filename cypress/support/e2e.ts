@@ -1,4 +1,5 @@
 import './commands';
+import 'cypress-mochawesome-reporter/register';
 
 // OrangeHRM's SPA fires this error during page transitions (Vue component
 // cleanup accessing a null document). It is an app-level bug unrelated to

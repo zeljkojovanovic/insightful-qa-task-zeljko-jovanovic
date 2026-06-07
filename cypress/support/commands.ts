@@ -12,6 +12,13 @@ declare global {
        * subsequent calls within a run reuse the cookie state.
        */
       login(username: string, password: string): void;
+
+      /**
+       * Navigates to User Management, searches for the given username, and
+       * deletes the record if it exists.  Safe to call even when the user was
+       * never created (e.g. a test that failed before the create step).
+       */
+      cleanupTestUser(username: string): void;
     }
   }
 }
@@ -39,4 +46,24 @@ Cypress.Commands.add('login', (username: string, password: string) => {
       },
     }
   );
+});
+
+Cypress.Commands.add('cleanupTestUser', (username: string) => {
+  cy.visit('/web/index.php/admin/viewSystemUsers');
+  cy.get('.oxd-loading-spinner').should('not.exist');
+
+  cy.get('.oxd-table-filter input.oxd-input').first().clear().type(username);
+  cy.contains('button', 'Search').click();
+  cy.get('.oxd-loading-spinner').should('not.exist');
+
+  cy.get('body').then(($body) => {
+    if ($body.find(`.oxd-table-row:contains("${username}")`).length > 0) {
+      cy.contains('.oxd-table-row', username)
+        .find('.oxd-table-cell-actions .oxd-icon-button')
+        .eq(0)
+        .click();
+      cy.contains('button', 'Yes, Delete').click();
+      cy.get('.oxd-loading-spinner').should('not.exist');
+    }
+  });
 });

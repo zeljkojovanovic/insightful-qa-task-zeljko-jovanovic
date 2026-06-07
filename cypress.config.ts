@@ -1,6 +1,16 @@
 import { defineConfig } from 'cypress';
 
 export default defineConfig({
+  reporter: 'cypress-mochawesome-reporter',
+  reporterOptions: {
+    reportDir: 'cypress/reports',
+    reportFilename: 'index',
+    overwrite: true,
+    charts: true,
+    reportPageTitle: 'OrangeHRM – Cypress Test Report',
+    embeddedScreenshots: true,
+    inlineAssets: true,
+  },
   e2e: {
     baseUrl: 'https://opensource-demo.orangehrmlive.com',
     viewportWidth: 1280,
@@ -15,6 +25,9 @@ export default defineConfig({
       // Defaults – override by creating cypress.env.json (see cypress.env.json.example)
       adminUsername: 'Admin',
       adminPassword: 'admin123',
+    },
+    setupNodeEvents(on) {
+      require('cypress-mochawesome-reporter/plugin')(on);
     },
   },
 });
