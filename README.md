@@ -123,5 +123,5 @@ Credentials live in `cypress.env.json` (local, git-ignored).  The `cypress.confi
 
 ## Notes
 
-- The **Employee Name** autocomplete on the Add User form searches for `"Linda"` and selects the first result.  The OrangeHRM demo dataset is expected to contain at least one employee matching that term (e.g. *Linda Anderson*).  If the demo data changes, update `EMPLOYEE_SEARCH_TERM` in `cypress/utils/dataHelper.ts`.
+- The **Employee Name** autocomplete on the Add User form searches for `"Orange Test"` and selects the first result.  The OrangeHRM demo dataset is expected to contain at least one employee matching that term.  If the demo data changes, update `EMPLOYEE_SEARCH_TERM` in `cypress/utils/dataHelper.ts`.
 - The demo site is shared and publicly writable.  Leftover test data from interrupted runs does not affect subsequent runs because each run generates a new timestamp-based username.
