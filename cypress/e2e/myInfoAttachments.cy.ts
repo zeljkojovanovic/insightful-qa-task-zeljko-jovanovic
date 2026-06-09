@@ -13,6 +13,7 @@ describe('My Info – Attachments', () => {
   const ATTACHMENT_FILE = 'cypress/fixtures/test-attachment.txt';
   const ATTACHMENT_FILENAME = 'test-attachment.txt';
   const ATTACHMENT_DESCRIPTION = 'Automated test attachment';
+  const ATTACHMENT_TYPE = 'text/plain';
 
   // Deletes every row matching ATTACHMENT_FILENAME, one at a time, refreshing
   // between each deletion so the DOM reflects the updated list.  Called in both
@@ -21,15 +22,12 @@ describe('My Info – Attachments', () => {
   function deleteAllTestAttachments(): void {
     cy.get('body').then(($body) => {
       if ($body.find(`.oxd-table-row:contains("${ATTACHMENT_FILENAME}")`).length > 0) {
-        cy.contains('.oxd-table-row', ATTACHMENT_FILENAME)
-          .find('.oxd-table-cell-actions .oxd-icon-button')
-          .eq(1)
-          .click();
-        cy.contains('button', 'Yes, Delete').click();
+        myInfoPage.deleteAttachment(ATTACHMENT_FILENAME);
+        myInfoPage.confirmDeleteDialog();
         // Wait for the row itself to leave the DOM rather than relying on a
         // spinner that may never appear.  This is the definitive signal that
         // the deletion was reflected in the page before we recurse.
-        cy.contains('.oxd-table-row', ATTACHMENT_FILENAME).should('not.exist');
+        myInfoPage.verifyAttachmentNotListed(ATTACHMENT_FILENAME);
         deleteAllTestAttachments();
       }
     });
@@ -38,10 +36,12 @@ describe('My Info – Attachments', () => {
   beforeEach(() => {
     cy.login(Cypress.env('adminUsername'), Cypress.env('adminPassword'));
     myInfoPage.visit();
+    myInfoPage.waitForAttachmentsSection();
     deleteAllTestAttachments();
   });
 
   afterEach(() => {
+    cy.login(Cypress.env('adminUsername'), Cypress.env('adminPassword'));
     myInfoPage.visit();
     deleteAllTestAttachments();
   });
@@ -58,7 +58,7 @@ describe('My Info – Attachments', () => {
     myInfoPage.enterDescription(ATTACHMENT_DESCRIPTION);
     myInfoPage.saveAttachment();
 
-    myInfoPage.verifyAttachmentListed(ATTACHMENT_FILENAME, ATTACHMENT_DESCRIPTION);
+    myInfoPage.verifyAttachmentListed(ATTACHMENT_FILENAME, { description: ATTACHMENT_DESCRIPTION });
   });
 
   // ── 2. Verify ────────────────────────────────────────────────────────────────
@@ -66,7 +66,11 @@ describe('My Info – Attachments', () => {
   it('should display the uploaded attachment with correct filename and description', () => {
     addAttachment();
 
-    myInfoPage.verifyAttachmentListed(ATTACHMENT_FILENAME, ATTACHMENT_DESCRIPTION);
+    myInfoPage.verifyAttachmentListed(ATTACHMENT_FILENAME, {
+      description: ATTACHMENT_DESCRIPTION,
+      type:        ATTACHMENT_TYPE,
+      addedBy:     Cypress.env('adminUsername'),
+    });
   });
 
   // ── 3. Download ──────────────────────────────────────────────────────────────

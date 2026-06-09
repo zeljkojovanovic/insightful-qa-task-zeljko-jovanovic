@@ -76,7 +76,7 @@ describe('User Management – CRUD Operations', () => {
 
     userManagementPage.searchByUsername(testUsername);
     userManagementPage.verifyUserInTable(testUsername);
-    userManagementPage.verifyUserDetails(testUsername, INITIAL_ROLE, INITIAL_STATUS);
+    userManagementPage.verifyUserDetails(testUsername, INITIAL_ROLE, EMPLOYEE_SEARCH_TERM, INITIAL_STATUS);
   });
 
   // ── 3. Edit ──────────────────────────────────────────────────────────────────
@@ -93,7 +93,7 @@ describe('User Management – CRUD Operations', () => {
     addEditUserPage.verifyRedirectedToUserList();
 
     userManagementPage.searchByUsername(testUsername);
-    userManagementPage.verifyUserDetails(testUsername, INITIAL_ROLE, UPDATED_STATUS);
+    userManagementPage.verifyUserDetails(testUsername, INITIAL_ROLE, EMPLOYEE_SEARCH_TERM, UPDATED_STATUS);
   });
 
   // ── 4. Delete ────────────────────────────────────────────────────────────────

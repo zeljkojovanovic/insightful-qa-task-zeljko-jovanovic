@@ -42,7 +42,11 @@ export class LoginPage extends BasePage {
   }
 
   verifyRequiredFieldErrors(): void {
-    cy.get(this.fieldError).should('have.length.at.least', 1).and('be.visible');
+    cy.get(this.fieldError)
+      .should('have.length', 2)
+      .each(($el) => {
+        cy.wrap($el).should('be.visible').and('contain.text', 'Required');
+      });
   }
 
   verifyStaysOnLoginPage(): void {

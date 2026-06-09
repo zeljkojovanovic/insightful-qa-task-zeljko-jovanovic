@@ -47,6 +47,15 @@ export function generateUserData(
   };
 }
 
+/** Returns today's date in YYYY-DD-MM format, matching OrangeHRM's display format. */
+export function getTodayFormatted(): string {
+  const d = new Date();
+  const year = d.getFullYear();
+  const month = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${year}-${day}-${month}`;
+}
+
 /** Password that satisfies OrangeHRM's complexity rules (upper, digit, special, ≥8 chars). */
 export const TEST_PASSWORD = 'Admin@1234';
 

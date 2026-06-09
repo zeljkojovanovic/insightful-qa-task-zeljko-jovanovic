@@ -42,14 +42,7 @@ npm install
 cp cypress.env.json.example cypress.env.json
 ```
 
-`cypress.env.json` is git-ignored. The defaults already target the public demo — no changes are needed unless the demo credentials change:
-
-```json
-{
-  "adminUsername": "Admin",
-  "adminPassword": "admin123"
-}
-```
+`cypress.env.json` is git-ignored. The defaults already target the public demo — no changes are needed unless the demo credentials change.
 
 ---
 
@@ -102,6 +95,7 @@ insightful-qa-task-zeljko-jovanovic/
 │   │   └── vacancies.cy.ts                    # Job Vacancies filter & search
 │   ├── fixtures/
 │   │   ├── users.json                         # User profiles for data-driven tests
+│   │   ├── credentials.json                   # Invalid/wrong credentials for login tests
 │   │   └── test-attachment.txt                # File used in attachment upload tests
 │   ├── pages/                                 # Page Object Model classes
 │   │   ├── BasePage.ts                        # Shared utility (spinner wait)
@@ -152,7 +146,7 @@ Each test generates a unique username and cleans up after itself via `afterEach`
 | # | Step | Assertion |
 |---|------|-----------|
 | 1 | Add new user (ESS, Enabled) | Redirected to user list |
-| 2 | Verify user in list | Username, role, and status match |
+| 2 | Verify user in list | Username, role, employee name, and status match |
 | 3 | Edit status → Disabled | Row reflects updated status |
 | 4 | Delete user | Username no longer found after re-search |
 
@@ -173,7 +167,7 @@ Each test creates a user with dynamically generated credentials, verifies the ro
 | # | Scenario | Expected result |
 |---|----------|-----------------|
 | 1 | Upload attachment with description | File listed with correct name and description |
-| 2 | Verify listed attachment | Filename and description visible in table |
+| 2 | Verify listed attachment | Filename, description, type, and uploader visible in table |
 | 3 | Download attachment | XHR intercepted; file download succeeds |
 | 4 | Delete attachment | Record removed from table |
 
@@ -212,6 +206,7 @@ All test data is generated at runtime in `cypress/utils/dataHelper.ts`:
 - `generateEmail()` — unique timestamped email
 - `generateDescription()` — ISO-timestamped description string
 - `generateUserData(role, status)` — full user record factory
+- `getTodayFormatted()` — today's date in `YYYY-DD-MM` format, matching OrangeHRM's display format (available but not used in assertions — server/client timezone differences make date assertions unreliable)
 
 No hard-coded usernames means parallel runs and repeated executions never collide.
 

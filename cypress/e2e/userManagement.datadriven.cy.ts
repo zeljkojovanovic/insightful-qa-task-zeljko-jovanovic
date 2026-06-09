@@ -1,6 +1,6 @@
 import { UserManagementPage } from '../pages/UserManagementPage';
 import { AddEditUserPage } from '../pages/AddEditUserPage';
-import { generateUserData, UserData } from '../utils/dataHelper';
+import {EMPLOYEE_SEARCH_TERM, generateUserData, UserData} from '../utils/dataHelper';
 import userProfiles from '../fixtures/users.json';
 
 /**
@@ -49,6 +49,7 @@ describe('User Management – Data-Driven Role & Status Coverage', () => {
         userManagementPage.verifyUserDetails(
           userData.username,
           profile.role,
+          EMPLOYEE_SEARCH_TERM,
           profile.status,
         );
       });

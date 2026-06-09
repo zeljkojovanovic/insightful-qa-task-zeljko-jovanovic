@@ -6,6 +6,13 @@ export class MyInfoPage extends BasePage {
     this.waitForSpinnerToDisappear();
   }
 
+  waitForAttachmentsSection(): void {
+    this.getAttachmentsSection()
+      .should('be.visible')
+      .find('.oxd-table-body')
+      .should('exist');
+  }
+
   // ── Attachment form ──────────────────────────────────────────────────────────
 
   clickAddAttachment(): void {
@@ -72,10 +79,23 @@ export class MyInfoPage extends BasePage {
 
   // ── Assertions ───────────────────────────────────────────────────────────────
 
-  verifyAttachmentListed(filename: string, description: string): void {
-    this.getAttachmentRow(filename)
-      .should('be.visible')
-      .and('contain.text', description);
+  verifyAttachmentListed(filename: string, details: {
+    description?: string;
+    size?: string;
+    type?: string;
+    dateAdded?: string;
+    addedBy?: string;
+  } = {}): void {
+    const { description, size, type, dateAdded, addedBy } = details;
+    this.getAttachmentRow(filename).should('be.visible').within(() => {
+      // Column indices: 0=checkbox, 1=filename, 2=description, 3=size,
+      //                 4=type, 5=date added, 6=added by, 7=actions
+      if (description !== undefined) cy.get('.oxd-table-cell').eq(2).should('contain.text', description);
+      if (size        !== undefined) cy.get('.oxd-table-cell').eq(3).should('contain.text', size);
+      if (type        !== undefined) cy.get('.oxd-table-cell').eq(4).should('contain.text', type);
+      if (dateAdded   !== undefined) cy.get('.oxd-table-cell').eq(5).should('contain.text', dateAdded);
+      if (addedBy     !== undefined) cy.get('.oxd-table-cell').eq(6).should('contain.text', addedBy);
+    });
   }
 
   verifyAttachmentNotListed(filename: string): void {

@@ -3,7 +3,8 @@ import { LoginPage } from '../pages/LoginPage';
 describe('Login Functionality', () => {
   const loginPage = new LoginPage();
 
-  beforeEach(() => {
+  beforeEach(function () {
+    cy.fixture('credentials').as('creds');
     loginPage.visit();
   });
 
@@ -15,13 +16,13 @@ describe('Login Functionality', () => {
     loginPage.verifyLoginSuccess();
   });
 
-  it('should show "Invalid credentials" error with wrong username and password', () => {
-    loginPage.login('invalidUser', 'wrongPassword');
+  it('should show "Invalid credentials" error with wrong username and password', function () {
+    loginPage.login(this.creds.invalid.username, this.creds.invalid.password);
     loginPage.verifyInvalidCredentialsError();
   });
 
-  it('should show "Invalid credentials" error with correct username but wrong password', () => {
-    loginPage.login(Cypress.env('adminUsername'), 'WrongPassword1!');
+  it('should show "Invalid credentials" error with correct username but wrong password', function () {
+    loginPage.login(Cypress.env('adminUsername'), this.creds.wrongPassword.password);
     loginPage.verifyInvalidCredentialsError();
   });
 
@@ -30,8 +31,8 @@ describe('Login Functionality', () => {
     loginPage.verifyRequiredFieldErrors();
   });
 
-  it('should stay on the login page after a failed login attempt', () => {
-    loginPage.login('baduser', 'badpassword');
+  it('should stay on the login page after a failed login attempt', function () {
+    loginPage.login(this.creds.badLogin.username, this.creds.badLogin.password);
     loginPage.verifyStaysOnLoginPage();
   });
 });

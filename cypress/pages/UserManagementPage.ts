@@ -53,13 +53,10 @@ export class UserManagementPage extends BasePage {
     this.getRow(username).should('be.visible');
   }
 
-  /**
-   * Verifies the User Role (column index 2) and Status (column index 4)
-   * for a given username row.
-   */
-  verifyUserDetails(username: string, role: string, status: string): void {
+  verifyUserDetails(username: string, role: string, employeeName: string, status: string): void {
     this.getRow(username).within(() => {
       cy.get('.oxd-table-cell').eq(2).should('contain.text', role);
+      cy.get('.oxd-table-cell').eq(3).should('contain.text', employeeName);
       cy.get('.oxd-table-cell').eq(4).should('contain.text', status);
     });
   }

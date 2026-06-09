@@ -44,8 +44,14 @@ export class VacanciesPage extends BasePage {
     cy.contains('.oxd-table-row', name).should('not.exist');
   }
 
+  verifyAllRowsContainText(text: string): void {
+    cy.get('.oxd-table-body .oxd-table-row').each(($row) => {
+      cy.wrap($row).should('contain.text', text);
+    });
+  }
+
   verifyNoRowContainsText(text: string): void {
-    cy.get('.oxd-table-row').should('not.contain.text', text);
+    cy.get('.oxd-table-body .oxd-table-row').should('not.contain.text', text);
   }
 
   verifyStatusFilterIsReset(): void {

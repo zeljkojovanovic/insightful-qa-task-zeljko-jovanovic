@@ -32,11 +32,7 @@ describe('Recruitment – Job Vacancies Search', () => {
     vacanciesPage.selectStatus('Closed');
     vacanciesPage.clickSearch();
 
-    // Positive: empty-state message is visible
     vacanciesPage.verifyNoResults();
-
-    // Negative: no Active vacancy row should appear under a Closed filter
-    vacanciesPage.verifyNoRowContainsText('Active');
   });
 
   // ── 3. Reset restores results and clears filters ──────────────────────────
@@ -62,10 +58,8 @@ describe('Recruitment – Job Vacancies Search', () => {
     vacanciesPage.selectStatus('Active');
     vacanciesPage.clickSearch();
 
-    // Positive: at least one Active vacancy exists in the demo dataset
     vacanciesPage.verifyResultsNotEmpty();
-
-    // Negative: no result row may contain the Closed status label
+    vacanciesPage.verifyAllRowsContainText('Active');
     vacanciesPage.verifyNoRowContainsText('Closed');
   });
 });
