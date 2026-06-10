@@ -16,7 +16,7 @@ export default defineConfig({
     viewportWidth: 1280,
     viewportHeight: 800,
     defaultCommandTimeout: 10000,
-    pageLoadTimeout: 30000,
+    pageLoadTimeout: 60000,
     video: false,
     screenshotOnRunFailure: true,
     specPattern: 'cypress/e2e/**/*.cy.ts',

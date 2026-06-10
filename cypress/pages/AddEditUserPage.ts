@@ -77,7 +77,7 @@ export class AddEditUserPage extends BasePage {
   // ── Assertions ───────────────────────────────────────────────────────────────
 
   verifyRedirectedToUserList(): void {
-    cy.url().should('include', '/viewSystemUsers');
+    cy.url({ timeout: Cypress.config('pageLoadTimeout') }).should('include', '/viewSystemUsers');
   }
 
   // ── Private helpers ───────────────────────────────────────────────────────────

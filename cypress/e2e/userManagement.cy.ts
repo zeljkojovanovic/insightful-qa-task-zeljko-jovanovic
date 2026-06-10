@@ -26,15 +26,7 @@ describe('User Management – CRUD Operations', () => {
   });
 
   afterEach(() => {
-    userManagementPage.visit();
-    userManagementPage.searchByUsername(testUsername);
-
-    cy.get('body').then(($body) => {
-      if ($body.find(`.oxd-table-row:contains("${testUsername}")`).length > 0) {
-        userManagementPage.clickDeleteForUser(testUsername);
-        userManagementPage.confirmDeleteDialog();
-      }
-    });
+    cy.cleanupTestUser(testUsername);
   });
 
   function createUser(): void {
